@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 160 18% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 18% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 18% 20%;
+
+    /* Nexus Dark Blue Theme */
+    --primary: 210 55% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 30% 95%;
+    --secondary-foreground: 210 55% 32%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 210 60% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 97%;
+    --ring: 168 80% 31%;
+
+    --radius: 0.5rem;
+
+    /* Supporting colors */
+    --teal-light: 168 60% 85%;
+    --teal-dark: 168 80% 20%;
+    --success: 120 70% 45%;
+    --warning: 40 95% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 160 18% 20%;
+    --sidebar-primary: 168 80% 31%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 168 50% 92%;
+    --sidebar-accent-foreground: 168 80% 31%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 168 80% 31%;
+  }
+
+  .dark {
+    --background: 160 20% 12%;
+    --foreground: 0 0% 98%;
+    --card: 160 20% 18%;
+    --card-foreground: 0 0% 98%;
+    --popover: 160 20% 18%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 210 60% 42%;
+    --primary-foreground: 160 20% 12%;
+    --secondary: 210 30% 28%;
+    --secondary-foreground: 210 60% 42%;
+    --muted: 160 20% 28%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 210 70% 52%;
+    --accent-foreground: 160 20% 12%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 160 20% 28%;
+    --input: 160 20% 28%;
+    --ring: 210 60% 42%;
+    --sidebar-background: 160 20% 15%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 210 60% 42%;
+    --sidebar-primary-foreground: 160 20% 12%;
+    --sidebar-accent: 160 20% 28%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 160 20% 28%;
+    --sidebar-ring: 210 60% 42%;
+  }
+
+  /* View Transition API styles */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Only apply Playfair to landing page headings via .landing-page scope */
+  .landing-page h1,
+  .landing-page h2,
+  .landing-page h3,
+  .landing-page h4 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* App pages use Inter for all headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.2;
+  }
+
+  /* Material Symbols baseline fix */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Remove default input/button outlines, handled by focus-visible */
+  input, textarea, select, button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .section-navy {
+    @apply bg-primary text-primary-foreground;
+  }
+  .section-white {
+    @apply bg-background text-foreground;
+  }
+  .section-light {
+    background-color: hsl(var(--light-blue-bg));
+    @apply text-foreground;
+  }
+
+  /* Card base */
+  .card-base {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm;
+  }
+
+  /* Page container */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-gradient-navy {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--navy)), hsl(var(--blue-glow)));
+  }
+
+  /* Hide scrollbar but keep scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animations */
+@keyframes counter-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes radial-pulse {
+  0% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+  100% { opacity: 0.3; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-radial-pulse {
+  animation: radial-pulse 6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
